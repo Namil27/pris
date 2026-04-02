@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: energywise_db
+    restart: always
+    environment:
+      POSTGRES_DB: energywise
+      POSTGRES_USER: energyuser
+      POSTGRES_PASSWORD: energypass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:
